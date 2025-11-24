@@ -1,0 +1,24 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+    <section class="hero">
+        <h2>Track and improve student performance</h2>
+        <p>Visualize grades, track progress over time, and get actionable insights.</p>
+        <a class="btn-primary" href="{% url 'tracker:progress' %}">See Your Progress</a>
+    </section>
+
+
+    <section class="demo-students">
+        <h3>Some students</h3>
+        <div class="student-grid">
+            {% for s in students %}
+        <div class="card">
+            <h4>{{ s.first_name }} {{ s.last_name }}</h4>
+            <p>Roll: {{ s.roll_no }}</p>
+            <a href="{% url 'tracker:progress' %}?roll={{ s.roll_no }}" class="btn-secondary">View Progress</a>
+            </div>
+        {% empty %}
+            <p>No students yet. Use admin to add students or run seed command.</p>
+        {% endfor %}
+        </div>
+    </section>
+{% endblock %}
